@@ -1,6 +1,6 @@
 import {useImmerReducer} from 'use-immer';
-import TaskContext from './TaskContext';
-import taskReducer from '../reducers/taskReducer';
+import {TaskContext, TaskDispatchContext} from './TaskContext';
+import {taskReducer} from './TaskContext';
 import {initialTasks} from '../data/tasks';
 
 export default function TaskContextProvider({children}) {
@@ -38,10 +38,12 @@ export default function TaskContextProvider({children}) {
   };
 
   return (
-    <TaskContext.Provider
-      value={{tasks, handleAddTask, handleChangeTask, handleDeleteTask}}
-    >
-      {children}
-    </TaskContext.Provider>
+    <TaskContext value={{tasks}}>
+      <TaskDispatchContext
+        value={{handleAddTask, handleChangeTask, handleDeleteTask}}
+      >
+        {children}
+      </TaskDispatchContext>
+    </TaskContext>
   );
 }

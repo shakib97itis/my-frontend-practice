@@ -1,9 +1,9 @@
 import {useState} from 'react';
-import useTasks from '../hooks/useTasks';
+import {useTasksDispatch} from '../context/TaskContext';
 
 export default function AddTask() {
   const [text, setText] = useState('');
-  const {handleAddTask} = useTasks();
+  const {handleAddTask} = useTasksDispatch();
 
   const handleChangeText = (e) => {
     setText(e.target.value);

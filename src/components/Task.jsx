@@ -1,9 +1,9 @@
 import {useState} from 'react';
-import useTasks from '../hooks/useTasks';
+import {useTasksDispatch} from '../context/TaskContext';
 
 export default function Task({task}) {
   const [isEditing, setIsEditing] = useState(false);
-  const {handleChangeTask, handleDeleteTask} = useTasks();
+  const {handleChangeTask, handleDeleteTask} = useTasksDispatch();
 
   let taskContent;
 
