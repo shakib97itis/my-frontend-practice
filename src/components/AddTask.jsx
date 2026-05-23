@@ -1,27 +1,25 @@
-import { useState } from "react";
+import {useState} from 'react';
+import useTasks from '../hooks/useTasks';
 
-export default function AddTask({ onAdd }) {
-    const [text, setText] = useState("");
+export default function AddTask() {
+  const [text, setText] = useState('');
+  const {handleAddTask} = useTasks();
 
-    const handleChangeText = (e) => {
-        setText(e.target.value);
-    };
+  const handleChangeText = (e) => {
+    setText(e.target.value);
+  };
 
-    return (
-        <>
-            <input
-                placeholder="Add task"
-                value={text}
-                onChange={handleChangeText}
-            />
-            <button
-                onClick={() => {
-                    setText("");
-                    onAdd(text);
-                }}
-            >
-                Add
-            </button>
-        </>
-    );
+  return (
+    <>
+      <input placeholder="Add task" value={text} onChange={handleChangeText} />
+      <button
+        onClick={() => {
+          setText('');
+          handleAddTask(text);
+        }}
+      >
+        Add
+      </button>
+    </>
+  );
 }
